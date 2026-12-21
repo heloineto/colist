@@ -1,6 +1,7 @@
 name: Main
 
-# Every merge to main: apply infra, build both images, roll the service.
+# Every merge to main: build both images, roll the service. Infra lives in
+# heloineto/iac.
 # workflow_dispatch with api_image/web_image = rollback to existing images (no build).
 
 on:
@@ -32,32 +33,6 @@ env:
   FAMILY: colist-production
 
 jobs:
-  apply:
-    name: Apply (production)
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Setup toolchain
-        uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
-        with:
-          cache: true
-
-      - name: Assume apply role
-        uses: aws-actions/configure-aws-credentials@e6de054238d6b7531b4efff3b6587d9aade6a06c # v6.2.3
-        with:
-          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/colist-tf-apply-production
-          aws-region: ${{ env.AWS_REGION }}
-
-      - name: Init
-        run: terraform -chdir=iac/environments/production init -input=false
-
-      - name: Apply
-        run: terraform -chdir=iac/environments/production apply -input=false -auto-approve
-
   build:
     name: Build & push ${{ matrix.app }} (arm64)
     if: github.event_name == 'push'
@@ -105,8 +80,8 @@ jobs:
 
   deploy:
     name: Deploy
-    needs: [apply, build]
-    # Rollback dispatches skip apply and build; only a failed job blocks the deploy.
+    needs: [build]
+    # Rollback dispatches skip build; only a failed job blocks the deploy.
     if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
