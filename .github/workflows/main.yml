@@ -28,9 +28,9 @@ concurrency:
 
 env:
   AWS_REGION: us-east-2
-  CLUSTER: colist-production
-  SERVICE: colist-production
-  FAMILY: colist-production
+  CLUSTER: shared
+  SERVICE: colist-app
+  FAMILY: colist-app
 
 jobs:
   build:

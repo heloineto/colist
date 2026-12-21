@@ -1,4 +1,10 @@
-colist.heloineto.com {
+# Plain HTTP on the dev port: the host's edge Caddy terminates TLS and proxies
+# colist.heloineto.com here. Admin API off: edge owns :2019 on the shared host.
+{
+	admin off
+}
+
+:5000 {
 	handle /api/* {
 		reverse_proxy localhost:5100
 	}

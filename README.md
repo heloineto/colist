@@ -15,7 +15,7 @@ Before committing, run `bun run fix`. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 
 ## Ports
 
-Local-dev only. Colist uses the `5xxx` range (voto-a-voto owns `4xxx`; both run on the same machine). Deployed containers listen on `3000`/`5100` behind Caddy on 80/443.
+Colist uses the `5xxx` range (voto-a-voto owns `4xxx`), locally and in production: both projects share one host, where an edge Caddy (owned by `heloineto/iac`) terminates TLS on 80/443 and proxies to the web on `5000`.
 
 | Port Range | Service                     |
 | ---------- | --------------------------- |
