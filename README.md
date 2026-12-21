@@ -24,3 +24,9 @@ Local-dev only. Colist uses the `5xxx` range (voto-a-voto owns `4xxx`; both run 
 | 5100-5199  | Backend services (API 5100) |
 | 5200-5299  | Databases (Postgres 5200)   |
 | 5300-5399  | Testing (Postgres 5300)     |
+
+## Deploy
+
+Every push to `main` builds the `api` and `web` images and rolls the ECS service (`.github/workflows/main.yml`). CI here only pushes images and rolls the service, through the `colist-ecr-push` and `colist-deploy` roles.
+
+The infra (EC2, ECS, SSM secrets, env vars, uploads bucket, DNS) lives in [`heloineto/iac`](https://github.com/heloineto/iac). Infra changes go through a PR there and are applied **before** the deploy that depends on them. Example: a new secret in the task definition. The iac apply registers the task definition, and the next deploy copies it with the new images.
