@@ -21,6 +21,6 @@ Resolution records: hosted zone id, whether it's Terraform-managed or pending im
 
 ## Answer
 
-- Hosted zone id: `<ROUTE53_ZONE_ID>` (NS in `route53.env`) — **pending `terraform import`** in [AWS and Terraform architecture](12-aws-terraform-architecture.md).
+- Hosted zone id: `<ROUTE53_ZONE_ID>` — **pending `terraform import`** in [AWS and Terraform architecture](12-aws-terraform-architecture.md).
 - GoDaddy: `colist` NS → 4 Route 53 servers; apex untouched.
 - Google console: prod origin/redirect on `colist-web` + `heloineto.com` authorized domain — done.
