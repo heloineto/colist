@@ -16,6 +16,11 @@
 - BAD: `==` or `!=`. GOOD: `===` or `!==`
 - BAD: `Array<number>` GOOD: `number[]`
 
+## Production
+
+- Infra lives in `heloineto/iac` (local clone: `~/programming/iac`), not here. Start at its `CLAUDE.md`
+- Query the production database: `scripts/db.sh colist "<sql>"` there, read-only by default
+
 ## Agent skills
 
 ### Issue tracker
