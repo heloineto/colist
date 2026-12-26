@@ -16,6 +16,10 @@
 - BAD: `==` or `!=`. GOOD: `===` or `!==`
 - BAD: `Array<number>` GOOD: `number[]`
 
+## Production
+
+- Infra, host and database queries: `heloineto/iac` (local clone: `~/programming/iac`). Start at its `CLAUDE.md`
+
 ## Agent skills
 
 ### Issue tracker
