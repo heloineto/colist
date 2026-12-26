@@ -7,7 +7,7 @@ Branch: none of its own — P5 lands the stack on `dev`, then PRs `dev` → `mai
 Base facts:
 - PR stack all draft/unmerged: #2 (`feat/p0-scaffold`→`dev`) ← #1 ← #4 ← #5 ← #6 ← #7 (`feat/p4b-offline`→`feat/p4a-web`). All `MERGEABLE`.
 - Wizard `scripts/setup-aws-prod.sh`: P1 sitting done (SSO, `colist-tfstate`, bootstrap roles, `AWS_ACCOUNT_ID` var, `main` protection). `--resume` = 10-stage P5 sitting from "Production stack: init + import".
-- Hosted zone `Z0692102Z0YEGOX1LW1O` hand-created, **pending `terraform import`** (NS in `../colist-v2-rebuild/route53.env`); wizard stage covers it.
+- Hosted zone `<ROUTE53_ZONE_ID>` hand-created, **pending `terraform import`** (NS in `../colist-v2-rebuild/route53.env`); wizard stage covers it.
 - Google prod creds: `apps/api/.env.development.local` + password manager; prod origin/redirect + authorized domain already set (ticket 20 step 4). Consent screen still **Testing** — publish at cutover.
 - Migration: `scripts/migrate-legacy.sh` (rehearsed on the real dump, 47 users / 896 items) via `scripts/db-tunnel.sh` — prod RDS is private, load targets `localhost:5432` through SSM port-forward. Avatars → `s3://colist-production-uploads/avatars/`.
 - Gate: `bun run lint && bun run test`; root `lint:spell` trips only on untracked `scripts/migrate-*.sh` — known, ignore.

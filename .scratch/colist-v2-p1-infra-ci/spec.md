@@ -25,7 +25,7 @@ Reference: `/home/heloi/programming/voto-a-voto/{iac,.github}` (read-only). Copy
 - `CODEOWNERS` copied.
 
 ### 3. Scripts
-- `scripts/setup-aws-prod.sh` (wizard, full runbook): sso login → create `colist-tfstate` → bootstrap init/apply → **STOP marker (P1)** → production init → import zone `Z0692102Z0YEGOX1LW1O` → apply → session-manager-plugin → tunnel → RDS secret → 4 SSM params → `legacy` tag + Vercel disconnect → first `main` merge → smoke. Deviation from ticket 13: `AWS_ACCOUNT_ID` var + `main` branch protection are set in the P1 sitting (plan job needs the id; only the read-only role is reachable while `main` is frozen). `--resume` flag runs the P5 sitting.
+- `scripts/setup-aws-prod.sh` (wizard, full runbook): sso login → create `colist-tfstate` → bootstrap init/apply → **STOP marker (P1)** → production init → import zone `<ROUTE53_ZONE_ID>` → apply → session-manager-plugin → tunnel → RDS secret → 4 SSM params → `legacy` tag + Vercel disconnect → first `main` merge → smoke. Deviation from ticket 13: `AWS_ACCOUNT_ID` var + `main` branch protection are set in the P1 sitting (plan job needs the id; only the read-only role is reachable while `main` is frozen). `--resume` flag runs the P5 sitting.
 - `scripts/db-tunnel.sh`: SSM port-forward to RDS on `localhost:5432` (reads instance id + RDS host from `terraform output`).
 
 ## Out of scope
