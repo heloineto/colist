@@ -9,5 +9,6 @@ import { mountBetterAuth } from '@/iam/infrastructure/better-auth/mount-better-a
 export function setupApp(app: NestExpressApplication): void {
   app.setGlobalPrefix('api');
   mountBetterAuth(app);
-  app.useBodyParser('json');
+  // Same cap as `request_body` in apps/web/Caddyfile: change both together.
+  app.useBodyParser('json', { limit: '100kb' });
 }

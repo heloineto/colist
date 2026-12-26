@@ -5,6 +5,11 @@
 }
 
 :5000 {
+	# better-auth buffers the whole body before any auth check. Matches the JSON
+	# parser limit in apps/api/src/app.setup.ts; uploads go straight to S3.
+	request_body {
+		max_size 100KiB
+	}
 	handle /api/* {
 		reverse_proxy localhost:5100
 	}
