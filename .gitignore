@@ -21,3 +21,5 @@ coverage/
 dev-dist
 # v1 -> v2 data migration dump (user data)
 /.migration/
+# wizard output with infrastructure identifiers
+.scratch/**/*.env

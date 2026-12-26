@@ -26,7 +26,7 @@ Colist deltas to decide:
 
 Resolved 2026-08-30 by grilling. vav's iac ported wholesale, minus staging.
 
-**Account / region / naming**: AWS account `547279162914` (profile `voto-a-voto`, SSO), us-east-2. Prefix `colist`, `name_prefix = colist-production`. State bucket `colist-tfstate` (hand-created by the wizard, does not exist yet), keys `colist/bootstrap/…` and `colist/production/…`, native S3 locking. Hosted zone `Z0692102Z0YEGOX1LW1O` verified in this account.
+**Account / region / naming**: AWS account `<AWS_ACCOUNT_ID>` (profile `voto-a-voto`, SSO), us-east-2. Prefix `colist`, `name_prefix = colist-production`. State bucket `colist-tfstate` (hand-created by the wizard, does not exist yet), keys `colist/bootstrap/…` and `colist/production/…`, native S3 locking. Hosted zone `<ROUTE53_ZONE_ID>` verified in this account.
 
 **Layout**: `iac/{bootstrap,environments/production,modules}` — vav verbatim minus `staging/` (ticket 14 diff-ability). The `ecr` module call moves into `production/main.tf`; `data "aws_ecr_repository"` dies. Two repos: `colist-api`, `colist-web`, immutable tags = git SHA, vav lifecycle policy.
 
