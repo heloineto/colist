@@ -18,8 +18,7 @@
 
 ## Production
 
-- Infra lives in `heloineto/iac` (local clone: `~/programming/iac`), not here. Start at its `CLAUDE.md`
-- Query the production database: `scripts/db.sh colist "<sql>"` there, read-only by default
+- Infra, host and database queries: `heloineto/iac` (local clone: `~/programming/iac`). Start at its `CLAUDE.md`
 
 ## Agent skills
 
