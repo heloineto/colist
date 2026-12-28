@@ -1,6 +1,5 @@
 import {
   ActionIcon,
-  Badge,
   Button,
   Drawer,
   TextInput,
@@ -26,6 +25,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelectedList } from '@/entities/list';
+import { type ItemAmount, formatAmount } from '@/features/items/lib/amount';
 import { useItemForm } from '@/features/items/model/item-form-context';
 import { AmountModal } from '@/features/items/ui/amount-modal';
 import { CategoryButton } from '@/features/items/ui/category-picker';
@@ -52,6 +52,7 @@ const EMPTY = {
   name: '',
   details: '',
   amount: 1,
+  unit: null as ItemAmount['unit'],
   categoryId: null as number | null,
 };
 
@@ -72,6 +73,7 @@ export function ItemForm() {
             name: item.name,
             details: item.details ?? '',
             amount: item.amount,
+            unit: item.unit,
             categoryId: item.categoryId,
           }
         : EMPTY
@@ -88,6 +90,7 @@ export function ItemForm() {
     const data = {
       name: values.name.trim(),
       amount: values.amount,
+      unit: values.unit,
       categoryId: values.categoryId,
       details: values.details.trim() || null,
     };
@@ -111,7 +114,9 @@ export function ItemForm() {
     setTimeout(() => detailsRef.current?.focus(), 0);
   };
 
-  const AmountIcon = NUMBER_ICONS[form.values.amount - 1] ?? HashIcon;
+  const { amount, unit } = form.values;
+  const NumberIcon = unit ? undefined : NUMBER_ICONS[amount - 1];
+  const AmountIcon = NumberIcon ?? HashIcon;
 
   return (
     <Drawer
@@ -141,7 +146,7 @@ export function ItemForm() {
           classNames={{ input: 'text-gray-800! dark:text-dark-100!' }}
           {...form.getInputProps('details')}
         />
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center gap-y-2">
           <div className="-ml-2 flex items-center">
             <Tooltip label={t('items.details')}>
               <ActionIcon
@@ -156,6 +161,7 @@ export function ItemForm() {
             </Tooltip>
             <Tooltip label={t('items.amount.title')}>
               <ActionIcon
+                className="w-auto! px-1.5!"
                 variant="subtle"
                 size="lg"
                 color="gray"
@@ -163,10 +169,10 @@ export function ItemForm() {
                 aria-label={t('items.amount.title')}
               >
                 <AmountIcon size="1.25rem" />
-                {form.values.amount > 9 && (
-                  <Badge size="xs" variant="light" className="ml-1">
-                    {form.values.amount}
-                  </Badge>
+                {!NumberIcon && (
+                  <span className="text-dimmed ml-1.5 text-sm">
+                    {formatAmount({ amount, unit })}
+                  </span>
                 )}
               </ActionIcon>
             </Tooltip>
@@ -180,7 +186,7 @@ export function ItemForm() {
               />
             )}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-2">
             {item && listId !== null && (
               <Button
                 color="red"
@@ -212,8 +218,8 @@ export function ItemForm() {
       </form>
       <AmountModal
         opened={amountOpened}
-        value={form.values.amount}
-        onChange={(amount) => form.setFieldValue('amount', amount)}
+        value={{ amount, unit }}
+        onChange={(next) => form.setValues(next)}
         onClose={amountModal.close}
       />
     </Drawer>

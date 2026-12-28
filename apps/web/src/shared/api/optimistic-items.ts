@@ -21,6 +21,7 @@ export function appendItem(
       clientId: data.clientId ?? null,
       name: data.name,
       amount: data.amount ?? 1,
+      unit: data.unit ?? null,
       checked: false,
       details: data.details ?? null,
       createdAt: now,

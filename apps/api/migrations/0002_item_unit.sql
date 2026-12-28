@@ -1,0 +1,2 @@
+ALTER TABLE "items" ADD COLUMN "unit" text;--> statement-breakpoint
+ALTER TABLE "items" ADD CONSTRAINT "items_unit_check" CHECK ("items"."unit" in ('g', 'ml', 'unit', 'package', 'box', 'bottle', 'can', 'dozen', 'bunch', 'tray'));

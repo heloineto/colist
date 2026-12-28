@@ -111,6 +111,15 @@ describe('POST /api/lists/:listId/items', () => {
       .expect(400);
   });
 
+  it('returns 400 on an unknown unit', async () => {
+    const { member, list } = await createSharedList(app);
+
+    await member.agent
+      .post(`/api/lists/${list.id}/items`)
+      .send({ name: 'Frango', unit: 'kg' })
+      .expect(400);
+  });
+
   it('returns 400 when the category belongs to another list', async () => {
     const { member, list } = await createSharedList(app);
     const other = await createSharedList(app);
@@ -155,6 +164,17 @@ describe('POST /api/lists/:listId/items', () => {
     expect(lists.body).toEqual([
       expect.objectContaining({ uncheckedCount: 1 }),
     ]);
+  });
+
+  it('defaults to 1 with no unit', async () => {
+    const { member, list } = await createSharedList(app);
+
+    const created = await member.agent
+      .post(`/api/lists/${list.id}/items`)
+      .send({ name: 'Leite' })
+      .expect(201);
+
+    expect(created.body).toMatchObject({ amount: 1, unit: null });
   });
 
   it('is idempotent on clientId', async () => {
@@ -222,6 +242,24 @@ describe('PATCH /api/lists/:listId/items/:itemId', () => {
     expect(
       new Date((response.body as Item).updatedAt).getTime()
     ).toBeGreaterThan(new Date(item.updatedAt).getTime());
+  });
+
+  it('keeps the unit when checking and clears it with null', async () => {
+    const { member, list } = await createSharedList(app);
+    const item = await createItem(member, list.id, { amount: 1500, unit: 'g' });
+    const url = `/api/lists/${list.id}/items/${item.id}`;
+
+    const checked = await member.agent
+      .patch(url)
+      .send({ checked: true })
+      .expect(200);
+    const cleared = await member.agent
+      .patch(url)
+      .send({ unit: null })
+      .expect(200);
+
+    expect(checked.body).toMatchObject({ amount: 1500, unit: 'g' });
+    expect(cleared.body).toMatchObject({ amount: 1500, unit: null });
   });
 });
 

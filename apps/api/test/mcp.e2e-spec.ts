@@ -49,6 +49,20 @@ function postMcp(token?: string) {
     : post.set('Authorization', `Bearer ${token}`);
 }
 
+/** 2026-07-28 era (the 2025 one is covered by the initialize test). */
+async function connectClient(accessToken: string) {
+  const client = new Client(
+    { name: 'e2e', version: '1.0.0' },
+    { versionNegotiation: { mode: { pin: '2026-07-28' } } }
+  );
+  await client.connect(
+    new StreamableHTTPClientTransport(new URL(`${baseUrl}/api/mcp`), {
+      requestInit: { headers: { Authorization: `Bearer ${accessToken}` } },
+    })
+  );
+  return client;
+}
+
 const initialize2025 = {
   jsonrpc: '2.0',
   id: 1,
@@ -121,16 +135,7 @@ describe('POST /api/mcp', () => {
     const owner = await signUp(app);
     const list = await createList(owner);
     const { accessToken } = await connectApp(app, owner);
-    // 2026-07-28 era (the 2025 one is covered by the initialize test above).
-    const client = new Client(
-      { name: 'e2e', version: '1.0.0' },
-      { versionNegotiation: { mode: { pin: '2026-07-28' } } }
-    );
-    await client.connect(
-      new StreamableHTTPClientTransport(new URL(`${baseUrl}/api/mcp`), {
-        requestInit: { headers: { Authorization: `Bearer ${accessToken}` } },
-      })
-    );
+    const client = await connectClient(accessToken);
 
     const { tools } = await client.listTools();
     const added = await client.callTool({
@@ -150,6 +155,34 @@ describe('POST /api/mcp', () => {
       action: 'item.created',
       actorName: owner.name,
       targetName: 'Leite',
+    });
+  });
+
+  it('stores the unit and refuses g/ml without an amount, entry by entry', async () => {
+    const owner = await signUp(app);
+    const list = await createList(owner);
+    const { accessToken } = await connectApp(app, owner);
+    const client = await connectClient(accessToken);
+
+    const added = await client.callTool({
+      name: 'add_items',
+      arguments: {
+        listId: list.id,
+        items: [
+          { name: 'Frango', unit: 'g' },
+          { name: 'Carne', amount: 1500, unit: 'g' },
+          { name: 'Arroz', unit: 'package' },
+        ],
+      },
+    });
+    await client.close();
+
+    expect(added.structuredContent).toMatchObject({
+      results: [
+        { ok: false, error: 'amount is required with unit g' },
+        { ok: true, item: { amount: 1500, unit: 'g' } },
+        { ok: true, item: { amount: 1, unit: 'package' } },
+      ],
     });
   });
 

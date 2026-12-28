@@ -5,6 +5,7 @@
  * Shared shopping lists
  * OpenAPI spec version: 1.0
  */
+import type { ItemDtoUnit } from './itemDtoUnit';
 
 export interface ItemDto {
   /**
@@ -25,6 +26,7 @@ export interface ItemDto {
    * @maximum 9007199254740991
    */
   amount: number;
+  unit: ItemDtoUnit;
   checked: boolean;
   /** @nullable */
   details: string | null;
