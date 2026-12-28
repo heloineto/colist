@@ -23,6 +23,7 @@ const base: ItemsDtoOutput = [
     clientId: null,
     name: 'Pão',
     amount: 1,
+    unit: null,
     checked: false,
     details: null,
     createdAt: '2026-01-01T00:00:00Z',

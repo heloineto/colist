@@ -2,6 +2,7 @@ import { Badge, Checkbox, Highlight } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { useState } from 'react';
 import { itemHeight } from '@/features/items/lib/group';
+import { type ItemAmount, formatAmount } from '@/features/items/lib/amount';
 import { useItemForm } from '@/features/items/model/item-form-context';
 import { AmountModal } from '@/features/items/ui/amount-modal';
 import { useItemsUpdate } from '@/shared/api/generated/items/items';
@@ -16,10 +17,10 @@ export function ItemRow({
 }) {
   const itemForm = useItemForm();
   const [amountOpened, amountModal] = useDisclosure(false);
-  const [amount, setAmount] = useState(item.amount);
+  const [draft, setDraft] = useState<ItemAmount>(item);
   const update = useItemsUpdate({ mutation: { meta: { silent: true } } });
   const patch = (
-    data: Partial<Pick<ItemsDtoOutputItem, 'checked' | 'amount'>>
+    data: Partial<Pick<ItemsDtoOutputItem, 'checked' | 'amount' | 'unit'>>
   ) => update.mutate({ listId: item.listId, itemId: item.id, data });
 
   return (
@@ -57,23 +58,25 @@ export function ItemRow({
       </button>
       <Badge
         component="button"
-        className="h-6! shrink-0 cursor-pointer"
+        className="h-6! shrink-0 cursor-pointer normal-case!"
         variant="light"
         size="xl"
         onClick={() => {
-          setAmount(item.amount);
+          setDraft({ amount: item.amount, unit: item.unit });
           amountModal.open();
         }}
       >
-        {item.amount}
+        {formatAmount(item)}
       </Badge>
       <AmountModal
         opened={amountOpened}
-        value={amount}
-        onChange={setAmount}
+        value={draft}
+        onChange={setDraft}
         onClose={() => {
           amountModal.close();
-          if (amount !== item.amount) patch({ amount });
+          if (draft.amount !== item.amount || draft.unit !== item.unit) {
+            patch(draft);
+          }
         }}
       />
     </div>

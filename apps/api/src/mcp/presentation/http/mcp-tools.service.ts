@@ -3,7 +3,7 @@ import {
   McpServer,
   type ToolAnnotations,
 } from '@modelcontextprotocol/server';
-import { HttpException, Injectable } from '@nestjs/common';
+import { BadRequestException, HttpException, Injectable } from '@nestjs/common';
 import { z } from 'zod';
 import { CreateCategorySchema } from '@/category/application/dtos/create-category.dto';
 import { CreateCategoryUseCase } from '@/category/application/use-cases/create-category.use-case';
@@ -16,6 +16,7 @@ import { CreateItemUseCase } from '@/item/application/use-cases/create-item.use-
 import { DeleteItemUseCase } from '@/item/application/use-cases/delete-item.use-case';
 import { FindItemsUseCase } from '@/item/application/use-cases/find-items.use-case';
 import { UpdateItemUseCase } from '@/item/application/use-cases/update-item.use-case';
+import { isMeasureUnit } from '@/item/domain/unit';
 import { CreateListSchema } from '@/list/application/dtos/create-list.dto';
 import { AuthorizeMembershipUseCase } from '@/list/application/use-cases/authorize-membership.use-case';
 import { CreateListUseCase } from '@/list/application/use-cases/create-list.use-case';
@@ -42,6 +43,13 @@ const ItemIdSchema = z
   .meta({ description: 'Item id (see get_list)' });
 const CHECKED_MEANING =
   'checked=true means bought; checked=false means still on the shopping list.';
+
+const UNIT_MEANING =
+  'amount is a whole number counted in unit. Weight and volume only in g or ml: convert kg and L (1.5 kg = amount 1500, unit g). Put the unit in unit, never in details; omit it when unknown (null = unknown).';
+/** No default amount: lets add_items tell "omitted" from 1. */
+const AddItemSchema = CreateItemSchema.omit({ clientId: true }).extend({
+  amount: CreateItemSchema.shape.amount.unwrap().optional(),
+});
 
 const READ_ONLY: ToolAnnotations = { readOnlyHint: true };
 const ADDITIVE: ToolAnnotations = {
@@ -114,7 +122,7 @@ export class McpTools {
       'get_list',
       {
         title: 'Get a list with its items',
-        description: `One list with its items grouped by category (items without one under uncategorized). ${CHECKED_MEANING} Pass checked to filter.`,
+        description: `One list with its items grouped by category (items without one under uncategorized). ${CHECKED_MEANING} ${UNIT_MEANING} Pass checked to filter.`,
         inputSchema: z.strictObject({
           listId: ListIdSchema,
           checked: z.boolean().optional(),
@@ -175,18 +183,21 @@ export class McpTools {
       'add_items',
       {
         title: 'Add items',
-        description: `Add 1 to ${MAX_BULK} items to a list in one call. amount defaults to 1; categoryId must be a category of this list (see get_list, create_category). Applied in order; results[i] reports items[i].`,
+        description: `Add 1 to ${MAX_BULK} items to a list in one call. ${UNIT_MEANING} amount defaults to 1, but is required with unit g or ml. categoryId must be a category of this list (see get_list, create_category). Applied in order; results[i] reports items[i].`,
         inputSchema: z.strictObject({
           listId: ListIdSchema,
-          items: z
-            .array(CreateItemSchema.omit({ clientId: true }))
-            .min(1)
-            .max(MAX_BULK),
+          items: z.array(AddItemSchema).min(1).max(MAX_BULK),
         }),
         annotations: ADDITIVE,
       },
       ({ listId, items }) =>
-        settle(items, async (dto) => {
+        settle(items, async ({ amount, ...entry }) => {
+          if (amount === undefined && isMeasureUnit(entry.unit)) {
+            throw new BadRequestException(
+              `amount is required with unit ${entry.unit}`
+            );
+          }
+          const dto = { ...entry, amount: amount ?? 1 };
           const { item } = await this.createItem.execute(user, listId, dto);
           return { item: toItemSummary(item) };
         })
@@ -196,7 +207,7 @@ export class McpTools {
       'update_items',
       {
         title: 'Update items',
-        description: `Edit 1 to ${MAX_BULK} items of a list; only the fields passed change. ${CHECKED_MEANING} Mark bought with checked=true; put an item back on the shopping list with checked=false. Applied in order; results[i] reports updates[i].`,
+        description: `Edit 1 to ${MAX_BULK} items of a list; only the fields passed change. ${CHECKED_MEANING} ${UNIT_MEANING} Mark bought with checked=true; put an item back on the shopping list with checked=false. Applied in order; results[i] reports updates[i].`,
         inputSchema: z.strictObject({
           listId: ListIdSchema,
           updates: z

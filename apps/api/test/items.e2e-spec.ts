@@ -225,6 +225,42 @@ describe('PATCH /api/lists/:listId/items/:itemId', () => {
   });
 });
 
+describe('item unit', () => {
+  it('defaults to null, returns 400 on unknown units', async () => {
+    const { member, list } = await createSharedList(app);
+    const url = `/api/lists/${list.id}/items`;
+
+    const created = await member.agent
+      .post(url)
+      .send({ name: 'Leite' })
+      .expect(201);
+    expect(created.body).toMatchObject({ amount: 1, unit: null });
+    await member.agent
+      .post(url)
+      .send({ name: 'Frango', unit: 'kg' })
+      .expect(400);
+  });
+
+  it('is set, survives checking, and is cleared with null', async () => {
+    const { member, list } = await createSharedList(app);
+    const item = await createItem(member, list.id, { amount: 1500, unit: 'g' });
+    const url = `/api/lists/${list.id}/items/${item.id}`;
+    expect(item).toMatchObject({ amount: 1500, unit: 'g' });
+
+    const checked = await member.agent
+      .patch(url)
+      .send({ checked: true })
+      .expect(200);
+    expect(checked.body).toMatchObject({ amount: 1500, unit: 'g' });
+
+    const cleared = await member.agent
+      .patch(url)
+      .send({ unit: null })
+      .expect(200);
+    expect(cleared.body).toMatchObject({ amount: 1500, unit: null });
+  });
+});
+
 describe('DELETE /api/lists/:listId/items/:itemId', () => {
   it('returns 404 for non-members', async () => {
     const { owner, outsider, list } = await createSharedList(app);

@@ -14,6 +14,14 @@ A shopping list, shared by its Members.
 **Item**:
 One thing to buy on a List. May be checked (bought) and may belong to one Category of the same List.
 
+**Amount**:
+How much of an Item to buy: a whole number, read together with its Unit.
+_Avoid_: quantity
+
+**Unit**:
+What an Item's Amount counts, picked from a fixed set: grams, milliliters, or a countable (unit, package, box, bottle, can, dozen, bunch, tray). An Item without a Unit has an unknown one; it does not mean "units". Kilograms and liters are only how large gram and milliliter Amounts are shown, never Units. Changing the Unit never changes the Amount.
+_Avoid_: measure
+
 **Category**:
 A named grouping of Items within a single List. An Item's Category always belongs to the Item's List.
 

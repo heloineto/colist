@@ -48,6 +48,27 @@ test('changes the amount', async ({ page, toolbar }) => {
   ).toBeVisible();
 });
 
+test('sets and clears the unit', async ({ page, toolbar }) => {
+  await addItem(page, toolbar, 'Frango');
+  const dialog = page.getByRole('dialog');
+
+  await page.getByRole('button', { name: '1', exact: true }).click();
+  await dialog.getByText('g', { exact: true }).click();
+  await dialog.getByRole('button', { name: '+' }).click();
+  await expect(dialog.getByRole('textbox')).toHaveValue('100');
+  await dialog.getByRole('textbox').fill('1500');
+  await page.keyboard.press('Escape');
+
+  await expect(dialog).toBeHidden();
+  await page.getByRole('button', { name: '1,5 kg', exact: true }).click();
+  await dialog.getByText('g', { exact: true }).click();
+  await page.keyboard.press('Escape');
+
+  await expect(
+    page.getByRole('button', { name: '1500', exact: true })
+  ).toBeVisible();
+});
+
 test('assigns a new category', async ({ page, toolbar }) => {
   const category = uniqueName('Laticínios');
   await addItem(page, toolbar, 'Queijo');

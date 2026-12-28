@@ -1,4 +1,5 @@
 import type { Translation } from '@/shared/i18n/locales/pt';
+import { enUnits } from '@/shared/i18n/locales/units';
 
 export const en: Translation = {
   common: {
@@ -130,7 +131,7 @@ export const en: Translation = {
     newItem: 'New item',
     addDetails: 'Add details',
     details: 'Details',
-    amount: { title: 'Amount', description: 'Pick the desired amount' },
+    ...enUnits,
     removeFilters: 'Clear filters',
     deleteLabel: 'item "{{name}}"',
     empty: { title: 'Nothing here', description: 'Add an item to get started' },

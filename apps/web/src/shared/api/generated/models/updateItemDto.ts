@@ -5,6 +5,7 @@
  * Shared shopping lists
  * OpenAPI spec version: 1.0
  */
+import type { UpdateItemDtoUnit } from './updateItemDtoUnit';
 
 export interface UpdateItemDto {
   /**
@@ -17,6 +18,7 @@ export interface UpdateItemDto {
    * @maximum 1000000
    */
   amount?: number;
+  unit?: UpdateItemDtoUnit;
   categoryId?: number | null;
   details?: string | null;
   checked?: boolean;
