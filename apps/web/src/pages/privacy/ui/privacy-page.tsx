@@ -14,7 +14,7 @@ export function PrivacyPage() {
     <main className="dark:bg-dark-900 min-h-dvh bg-gray-50 px-4 py-8">
       <article className="mx-auto flex max-w-prose flex-col gap-6">
         <header>
-          <Anchor href="/">Colist</Anchor>
+          <Anchor href="/">{t('auth.appTitle')}</Anchor>
           <h1 className="text-2xl font-bold">{t('privacy.title')}</h1>
           <p className="text-dimmed text-sm">{t('privacy.updated')}</p>
         </header>

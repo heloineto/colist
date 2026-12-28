@@ -13,11 +13,11 @@ export const ptPrivacy = {
     },
     google: {
       title: 'Entrar com o Google',
-      body: 'Se você entra com o Google, o app recebe seu nome, e-mail e foto de perfil, além dos códigos de acesso que o Google emite para esse login. Eles servem só para criar a conta e reconhecer você. O app não pede acesso a Gmail, Drive, contatos nem a outro dado da conta Google.',
+      body: 'Se você entra com o Google, o app recebe seu nome, e-mail e foto de perfil e guarda também os códigos de acesso que o Google emite para esse login. Esses dados servem para criar a conta, reconhecer você e mostrar quem você é nas listas, como explicado abaixo. O app não pede acesso a Gmail, Drive, contatos nem a outro dado da conta Google.',
     },
     sharing: {
       title: 'Quem vê seus dados',
-      body: 'As pessoas de uma lista compartilhada veem o conteúdo e o histórico dela, e o nome, o e-mail e a foto de quem participa. Quem já sabe seu e-mail pode encontrar seu nome e sua foto para convidar você. A foto enviada ao app fica em um endereço público. Aplicativos que você conectar podem ler e editar suas listas até você desconectar. O app não vende dados, não mostra anúncios e não usa ferramentas de rastreamento.',
+      body: 'As pessoas de uma lista compartilhada veem o conteúdo e o histórico dela, e o nome, o e-mail e a foto de quem participa. Quem já sabe seu e-mail pode encontrar seu nome e sua foto e adicionar você a uma lista. A foto enviada ao app fica em um endereço público, mesmo depois de trocada. Apps conectados podem ler e editar suas listas e ver seu nome, e-mail e foto, e perdem o acesso em até 15 minutos depois que você desconecta. O app não vende dados, não mostra anúncios e não usa ferramentas de rastreamento.',
     },
     storage: {
       title: 'Onde e por quanto tempo',
@@ -25,7 +25,7 @@ export const ptPrivacy = {
     },
     rights: {
       title: 'Ver, corrigir ou apagar',
-      body: 'Nome e foto podem ser mudados no perfil. Para receber uma cópia dos seus dados ou apagar a conta, escreva para o e-mail abaixo. As cópias de segurança somem em até 30 dias depois disso. Listas compartilhadas continuam com as outras pessoas, e o histórico delas mantém seu nome, a menos que você peça para tirar.',
+      body: 'Nome e foto podem ser mudados no perfil. Para receber uma cópia dos seus dados ou apagar a conta, escreva para o e-mail abaixo. As cópias de segurança somem em até 30 dias depois disso. Listas compartilhadas continuam com as outras pessoas, com seu nome no histórico. Comentários e relatórios de erro ficam guardados sem ligação com a conta. Se quiser que isso também saia, é só pedir.',
     },
   },
   contact: 'Contato',
@@ -44,11 +44,11 @@ export const enPrivacy: Translation<typeof ptPrivacy> = {
     },
     google: {
       title: 'Signing in with Google',
-      body: 'If you sign in with Google, the app receives your name, email and profile photo, plus the access codes Google issues for that sign-in. They are used only to create the account and recognize you. The app does not ask for access to Gmail, Drive, contacts or any other Google account data.',
+      body: 'If you sign in with Google, the app receives your name, email and profile photo and also keeps the access codes Google issues for that sign-in. This data is used to create the account, recognize you and show who you are in lists, as explained below. The app does not ask for access to Gmail, Drive, contacts or any other Google account data.',
     },
     sharing: {
       title: 'Who sees your data',
-      body: 'People in a shared list see its content and history, and the name, email and photo of everyone in it. Anyone who already knows your email can find your name and photo to invite you. A photo uploaded to the app sits at a public address. Apps you connect can read and edit your lists until you disconnect them. The app does not sell data, show ads or use tracking tools.',
+      body: 'People in a shared list see its content and history, and the name, email and photo of everyone in it. Anyone who already knows your email can find your name and photo and add you to a list. A photo uploaded to the app sits at a public address, even after you replace it. Connected apps can read and edit your lists and see your name, email and photo, and lose access within 15 minutes after you disconnect them. The app does not sell data, show ads or use tracking tools.',
     },
     storage: {
       title: 'Where and for how long',
@@ -56,7 +56,7 @@ export const enPrivacy: Translation<typeof ptPrivacy> = {
     },
     rights: {
       title: 'See, correct or delete',
-      body: 'You can change your name and photo in the profile. To get a copy of your data or delete the account, write to the email below. Backups are gone within 30 days after that. Shared lists stay with the other people, and their history keeps your name unless you ask to have it removed.',
+      body: 'You can change your name and photo in the profile. To get a copy of your data or delete the account, write to the email below. Backups are gone within 30 days after that. Shared lists stay with the other people, with your name in the history. Comments and error reports are kept with no link to the account. If you want those removed too, just ask.',
     },
   },
   contact: 'Contact',
@@ -75,11 +75,11 @@ export const esPrivacy: Translation<typeof ptPrivacy> = {
     },
     google: {
       title: 'Entrar con Google',
-      body: 'Si entras con Google, la app recibe tu nombre, correo y foto de perfil, además de los códigos de acceso que Google emite para ese inicio de sesión. Solo sirven para crear la cuenta y reconocerte. La app no pide acceso a Gmail, Drive, contactos ni a otros datos de la cuenta de Google.',
+      body: 'Si entras con Google, la app recibe tu nombre, correo y foto de perfil y guarda también los códigos de acceso que Google emite para ese inicio de sesión. Estos datos sirven para crear la cuenta, reconocerte y mostrar quién eres en las listas, como se explica abajo. La app no pide acceso a Gmail, Drive, contactos ni a otros datos de la cuenta de Google.',
     },
     sharing: {
       title: 'Quién ve tus datos',
-      body: 'Las personas de una lista compartida ven su contenido y su historial, y el nombre, el correo y la foto de quienes participan. Quien ya sabe tu correo puede encontrar tu nombre y tu foto para invitarte. La foto enviada a la app queda en una dirección pública. Las aplicaciones que conectes pueden leer y editar tus listas hasta que las desconectes. La app no vende datos, no muestra anuncios y no usa herramientas de rastreo.',
+      body: 'Las personas de una lista compartida ven su contenido y su historial, y el nombre, el correo y la foto de quienes participan. Quien ya sabe tu correo puede encontrar tu nombre y tu foto y agregarte a una lista. La foto enviada a la app queda en una dirección pública, incluso después de cambiarla. Las apps conectadas pueden leer y editar tus listas y ver tu nombre, correo y foto, y pierden el acceso en un máximo de 15 minutos después de que las desconectas. La app no vende datos, no muestra anuncios y no usa herramientas de rastreo.',
     },
     storage: {
       title: 'Dónde y por cuánto tiempo',
@@ -87,7 +87,7 @@ export const esPrivacy: Translation<typeof ptPrivacy> = {
     },
     rights: {
       title: 'Ver, corregir o borrar',
-      body: 'Puedes cambiar tu nombre y tu foto en el perfil. Para recibir una copia de tus datos o borrar la cuenta, escribe al correo de abajo. Las copias de seguridad desaparecen en un máximo de 30 días después. Las listas compartidas siguen con las demás personas, y su historial conserva tu nombre, a menos que pidas quitarlo.',
+      body: 'Puedes cambiar tu nombre y tu foto en el perfil. Para recibir una copia de tus datos o borrar la cuenta, escribe al correo de abajo. Las copias de seguridad desaparecen en un máximo de 30 días después. Las listas compartidas siguen con las demás personas, con tu nombre en el historial. Los comentarios y los informes de error se guardan sin relación con la cuenta. Si quieres que eso también se borre, solo pídelo.',
     },
   },
   contact: 'Contacto',
