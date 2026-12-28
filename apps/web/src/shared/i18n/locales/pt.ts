@@ -1,3 +1,4 @@
+import { ptPrivacy } from '@/shared/i18n/locales/privacy';
 import { ptUnits } from '@/shared/i18n/locales/units';
 
 export const pt = {
@@ -77,6 +78,7 @@ export const pt = {
     lightMode: 'Modo claro',
     darkMode: 'Modo escuro',
   },
+  privacy: ptPrivacy,
   shell: {
     lists: 'Listas',
     newList: 'Nova lista',

@@ -1,4 +1,5 @@
 import type { Translation } from '@/shared/i18n/locales/pt';
+import { esPrivacy } from '@/shared/i18n/locales/privacy';
 import { esUnits } from '@/shared/i18n/locales/units';
 
 export const es: Translation = {
@@ -77,6 +78,7 @@ export const es: Translation = {
     lightMode: 'Modo claro',
     darkMode: 'Modo oscuro',
   },
+  privacy: esPrivacy,
   shell: {
     lists: 'Listas',
     newList: 'Nueva lista',

@@ -53,6 +53,10 @@ export function AuthFooter() {
             ))}
           </Menu.Dropdown>
         </Menu>
+        <span>•</span>
+        <Anchor href="/privacy" size="sm">
+          {t('privacy.link')}
+        </Anchor>
       </span>
     </footer>
   );
