@@ -19,7 +19,7 @@ Output: v2 schema + ubiquitous language (start `CONTEXT.md`, vav-style).
 
 ## Answer
 
-Grilled 2026-08-23, three rounds. Ubiquitous language started in [`CONTEXT.md`](../../../CONTEXT.md) (User, List, Item, Category, Membership/Member, Owner, Activity, Feedback, Error report).
+Grilled 2026-08-23, three rounds. Ubiquitous language started in [`GLOSSARY.md`](../../../GLOSSARY.md) (User, List, Item, Category, Membership/Member, Owner, Activity, Feedback, Error report).
 
 ### Decisions
 
