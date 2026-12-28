@@ -6,7 +6,6 @@ import {
   UNITS,
   decrease,
   increase,
-  stepOf,
 } from '@/features/items/lib/amount';
 import { ModalHeader } from '@/shared/ui/modal-header';
 
@@ -15,6 +14,12 @@ type Props = {
   value: ItemAmount;
   onChange: (value: ItemAmount) => void;
   onClose: () => void;
+};
+
+/** Same steps as the buttons; Mantine's own would take 1 g to 101 g. */
+const ARROW_STEPS: Partial<Record<string, (value: ItemAmount) => number>> = {
+  ArrowUp: increase,
+  ArrowDown: decrease,
 };
 
 export function AmountModal({ opened, value, onChange, onClose }: Props) {
@@ -48,7 +53,13 @@ export function AmountModal({ opened, value, onChange, onClose }: Props) {
           size="lg"
           hideControls
           min={1}
-          step={stepOf(value.unit)}
+          withKeyboardEvents={false}
+          onKeyDown={(event) => {
+            const step = ARROW_STEPS[event.key];
+            if (!step) return;
+            event.preventDefault();
+            setAmount(step(value));
+          }}
           allowDecimal={false}
           w={100}
           value={value.amount}

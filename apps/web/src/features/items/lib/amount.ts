@@ -8,20 +8,20 @@ export type ItemAmount = Pick<ItemsDtoOutputItem, 'amount' | 'unit'>;
 
 export const UNITS = Object.values(ItemsDtoOutputItemUnit);
 
-const LARGE_MEASURES = { g: 'kg', ml: 'L' } as const;
+const LARGE_UNITS = { g: 'kg', ml: 'L' } as const;
 const LARGE_SIZE = 1000;
-const MEASURE_STEP = 100;
+const WEIGHT_OR_VOLUME_STEP = 100;
 
-function isMeasure(
+function isWeightOrVolume(
   unit: ItemAmount['unit']
-): unit is keyof typeof LARGE_MEASURES {
-  return unit === 'g' || unit === 'ml';
+): unit is keyof typeof LARGE_UNITS {
+  return unit !== null && unit in LARGE_UNITS;
 }
 
 /** "24", "500 g", "1,5 kg", "3 pacotes", in the current language. */
 export function formatAmount({ amount, unit }: ItemAmount) {
   if (!unit) return String(amount);
-  if (!isMeasure(unit)) {
+  if (!isWeightOrVolume(unit)) {
     return i18next.t(`items.unitAmounts.${unit}`, { count: amount });
   }
   if (amount < LARGE_SIZE) return `${amount} ${unit}`;
@@ -29,11 +29,11 @@ export function formatAmount({ amount, unit }: ItemAmount) {
   const large = new Intl.NumberFormat(i18next.language, {
     maximumFractionDigits: 3,
   }).format(amount / LARGE_SIZE);
-  return `${large} ${LARGE_MEASURES[unit]}`;
+  return `${large} ${LARGE_UNITS[unit]}`;
 }
 
-export function stepOf(unit: ItemAmount['unit']) {
-  return isMeasure(unit) ? MEASURE_STEP : 1;
+function stepOf(unit: ItemAmount['unit']) {
+  return isWeightOrVolume(unit) ? WEIGHT_OR_VOLUME_STEP : 1;
 }
 
 /** Next multiple of the unit's step, so 1 g goes to 100 g, not 101 g. */
@@ -47,4 +47,15 @@ export function decrease({ amount, unit }: ItemAmount) {
   const step = stepOf(unit);
   if (amount <= step) return amount;
   return (Math.ceil(amount / step) - 1) * step;
+}
+
+/** Only what the user changed, so a concurrent edit to the other field survives. */
+export function changedFields(
+  before: ItemAmount,
+  after: ItemAmount
+): Partial<ItemAmount> {
+  return {
+    ...(after.amount !== before.amount && { amount: after.amount }),
+    ...(after.unit !== before.unit && { unit: after.unit }),
+  };
 }

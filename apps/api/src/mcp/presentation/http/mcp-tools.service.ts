@@ -16,7 +16,7 @@ import { CreateItemUseCase } from '@/item/application/use-cases/create-item.use-
 import { DeleteItemUseCase } from '@/item/application/use-cases/delete-item.use-case';
 import { FindItemsUseCase } from '@/item/application/use-cases/find-items.use-case';
 import { UpdateItemUseCase } from '@/item/application/use-cases/update-item.use-case';
-import { isMeasureUnit } from '@/item/domain/unit';
+import { isWeightOrVolume } from '@/item/domain/unit';
 import { CreateListSchema } from '@/list/application/dtos/create-list.dto';
 import { AuthorizeMembershipUseCase } from '@/list/application/use-cases/authorize-membership.use-case';
 import { CreateListUseCase } from '@/list/application/use-cases/create-list.use-case';
@@ -46,7 +46,7 @@ const CHECKED_MEANING =
 
 const UNIT_MEANING =
   'amount is a whole number counted in unit. Weight and volume only in g or ml: convert kg and L (1.5 kg = amount 1500, unit g). Put the unit in unit, never in details; omit it when unknown (null = unknown).';
-/** No default amount: lets add_items tell "omitted" from 1. */
+/** No default amount: lets add_items refuse an agent's "g" without one (HTTP clients send both). */
 const AddItemSchema = CreateItemSchema.omit({ clientId: true }).extend({
   amount: CreateItemSchema.shape.amount.unwrap().optional(),
 });
@@ -192,7 +192,7 @@ export class McpTools {
       },
       ({ listId, items }) =>
         settle(items, async ({ amount, ...entry }) => {
-          if (amount === undefined && isMeasureUnit(entry.unit)) {
+          if (amount === undefined && isWeightOrVolume(entry.unit)) {
             throw new BadRequestException(
               `amount is required with unit ${entry.unit}`
             );

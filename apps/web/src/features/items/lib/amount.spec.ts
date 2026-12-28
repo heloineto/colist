@@ -2,6 +2,7 @@ import i18next from 'i18next';
 import { beforeAll, describe, expect, it } from 'vitest';
 import {
   type ItemAmount,
+  changedFields,
   decrease,
   formatAmount,
   increase,
@@ -59,4 +60,15 @@ describe('increase and decrease', () => {
       expect(decrease(amountOf(amount, unit))).toBe(down);
     }
   );
+});
+
+describe('changedFields', () => {
+  it('leaves untouched fields out and keeps a cleared unit', () => {
+    const before = amountOf(1500, 'g');
+    expect(changedFields(before, before)).toEqual({});
+    expect(changedFields(before, amountOf(2000, 'g'))).toEqual({
+      amount: 2000,
+    });
+    expect(changedFields(before, amountOf(1500, null))).toEqual({ unit: null });
+  });
 });

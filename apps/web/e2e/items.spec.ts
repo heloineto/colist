@@ -56,6 +56,8 @@ test('sets and clears the unit', async ({ page, toolbar }) => {
   await dialog.getByText('g', { exact: true }).click();
   await dialog.getByRole('button', { name: '+' }).click();
   await expect(dialog.getByRole('textbox')).toHaveValue('100');
+  await dialog.getByRole('textbox').press('ArrowUp');
+  await expect(dialog.getByRole('textbox')).toHaveValue('200');
   await dialog.getByRole('textbox').fill('1500');
   await page.keyboard.press('Escape');
 

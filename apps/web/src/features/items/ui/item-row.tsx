@@ -2,7 +2,11 @@ import { Badge, Checkbox, Highlight } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { useState } from 'react';
 import { itemHeight } from '@/features/items/lib/group';
-import { type ItemAmount, formatAmount } from '@/features/items/lib/amount';
+import {
+  type ItemAmount,
+  changedFields,
+  formatAmount,
+} from '@/features/items/lib/amount';
 import { useItemForm } from '@/features/items/model/item-form-context';
 import { AmountModal } from '@/features/items/ui/amount-modal';
 import { useItemsUpdate } from '@/shared/api/generated/items/items';
@@ -17,6 +21,7 @@ export function ItemRow({
 }) {
   const itemForm = useItemForm();
   const [amountOpened, amountModal] = useDisclosure(false);
+  const [initial, setInitial] = useState<ItemAmount>(item);
   const [draft, setDraft] = useState<ItemAmount>(item);
   const update = useItemsUpdate({ mutation: { meta: { silent: true } } });
   const patch = (
@@ -62,7 +67,8 @@ export function ItemRow({
         variant="light"
         size="xl"
         onClick={() => {
-          setDraft({ amount: item.amount, unit: item.unit });
+          setInitial(item);
+          setDraft(item);
           amountModal.open();
         }}
       >
@@ -74,9 +80,8 @@ export function ItemRow({
         onChange={setDraft}
         onClose={() => {
           amountModal.close();
-          if (draft.amount !== item.amount || draft.unit !== item.unit) {
-            patch(draft);
-          }
+          const changes = changedFields(initial, draft);
+          if (Object.keys(changes).length > 0) patch(changes);
         }}
       />
     </div>
