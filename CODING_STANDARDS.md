@@ -8,7 +8,7 @@ Script names have their own spec in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 - No single-character variable names: `index`, not `i`. Library idioms stay (`t` from `useTranslation`, `z` from zod, a generic `T`, `_` for an unused argument).
 - Code never nests beyond 3 levels, callbacks included (ESLint `max-depth` counts only blocks). Flatten with early returns (inverted guards) first, then by extracting the nested block into a function. Example: `apps/api/src/item/application/use-cases/create-item.use-case.ts`.
-- Names use the terms in [`CONTEXT.md`](CONTEXT.md), never the ones it lists under _Avoid_ for the same thing. The profile page is fine, a User called `profile` is not.
+- Names use the terms in [`GLOSSARY.md`](GLOSSARY.md), never the ones it lists under _Avoid_ for the same thing. The profile page is fine, a User called `profile` is not.
 - A comment gives a reason or a constraint the code cannot show, not what the next line does. Example: `apps/api/src/app.setup.ts`.
 - The apps share no code. The web reaches the API only over HTTP, and a helper both need is copied, so both apps keep the same script names and lint config shape.
 
