@@ -10,8 +10,8 @@ export function toListSummary({ id, name, role, uncheckedCount }: List) {
 }
 
 export function toItemSummary(item: Item) {
-  const { id, name, amount, checked, categoryId, details } = item;
-  return { id, name, amount, checked, categoryId, details };
+  const { id, name, amount, unit, checked, categoryId, details } = item;
+  return { id, name, amount, unit, checked, categoryId, details };
 }
 
 /** `structuredContent` + the same compact JSON as text (for clients that only read text). */

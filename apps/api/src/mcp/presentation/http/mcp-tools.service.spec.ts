@@ -46,6 +46,7 @@ const baseItem: Item = {
   clientId: null,
   name: 'Leite',
   amount: 1,
+  unit: null,
   checked: false,
   details: null,
   ...dates,
@@ -95,9 +96,7 @@ beforeEach(async () => {
   await client.connect(clientTransport);
 });
 
-afterEach(async () => {
-  await client.close();
-});
+afterEach(() => client.close());
 
 function as(role: MembershipRole | null) {
   membershipRepository.findOne.mockResolvedValue(
@@ -272,6 +271,7 @@ describe('add_items', () => {
     expect(defaults).toEqual({
       name: 'Leite',
       amount: 1,
+      unit: null,
       categoryId: null,
       details: null,
     });

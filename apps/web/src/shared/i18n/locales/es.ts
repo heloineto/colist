@@ -1,4 +1,5 @@
 import type { Translation } from '@/shared/i18n/locales/pt';
+import { esUnits } from '@/shared/i18n/locales/units';
 
 export const es: Translation = {
   common: {
@@ -131,10 +132,7 @@ export const es: Translation = {
     newItem: 'Nuevo artículo',
     addDetails: 'Agregar detalles',
     details: 'Detalles',
-    amount: {
-      title: 'Cantidad',
-      description: 'Selecciona la cantidad deseada',
-    },
+    ...esUnits,
     removeFilters: 'Quitar filtros',
     deleteLabel: 'artículo "{{name}}"',
     empty: {

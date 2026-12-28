@@ -62,6 +62,7 @@ export class DrizzleItemRepository implements ItemRepository {
           clientId: dto.clientId,
           name: dto.name,
           amount: dto.amount,
+          unit: dto.unit,
           categoryId: dto.categoryId,
           details: dto.details,
         })

@@ -15,6 +15,7 @@ import {
   createdAt,
   updatedAt,
 } from '@/common/infrastructure/persistence/drizzle/columns';
+import { UNITS } from '@/item/domain/unit';
 import { lists } from '@/list/infrastructure/persistence/drizzle/list.schema';
 
 export const items = pgTable(
@@ -30,6 +31,7 @@ export const items = pgTable(
     clientId: uuid('client_id'),
     name: text('name').notNull(),
     amount: integer('amount').notNull().default(1),
+    unit: text('unit', { enum: UNITS }),
     checked: boolean('checked').notNull().default(false),
     details: text('details'),
     createdAt: createdAt(),
@@ -44,5 +46,9 @@ export const items = pgTable(
     }).onDelete('set null'),
     unique('items_list_id_client_id_unique').on(table.listId, table.clientId),
     check('items_amount_check', sql`${table.amount} >= 0`),
+    check(
+      'items_unit_check',
+      sql`${table.unit} in (${sql.raw(UNITS.map((unit) => `'${unit}'`).join(', '))})`
+    ),
   ]
 );

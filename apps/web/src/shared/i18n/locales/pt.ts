@@ -1,3 +1,5 @@
+import { ptUnits } from '@/shared/i18n/locales/units';
+
 export const pt = {
   common: {
     cancel: 'Cancelar',
@@ -129,10 +131,7 @@ export const pt = {
     newItem: 'Novo item',
     addDetails: 'Adicionar detalhes',
     details: 'Detalhes',
-    amount: {
-      title: 'Quantidade',
-      description: 'Selecione a quantidade desejada',
-    },
+    ...ptUnits,
     removeFilters: 'Remover filtros',
     deleteLabel: 'item "{{name}}"',
     empty: {

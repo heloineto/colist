@@ -20,6 +20,7 @@ const item = (
   clientId: null,
   name: `item ${id}`,
   amount: 1,
+  unit: null,
   checked,
   details: null,
   ...stamp,
