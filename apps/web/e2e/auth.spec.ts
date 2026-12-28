@@ -54,3 +54,12 @@ test('redirects /app to /auth when signed out', async ({ page }) => {
   await page.goto('/app');
   await expect(page).toHaveURL(/\/auth$/);
 });
+
+test('opens the privacy policy without an account', async ({ page }) => {
+  await page.goto('/auth');
+  await page.getByRole('link', { name: 'Privacidade' }).click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(
+    page.getByRole('heading', { name: 'Política de privacidade' })
+  ).toBeVisible();
+});
