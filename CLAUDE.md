@@ -9,7 +9,7 @@
 
 ## Production
 
-- Infra, host and database queries: `heloineto/iac` (local clone: `~/programming/iac`). Start at its `CLAUDE.md`
+- Infra, host and database queries: `heloineto/iac` (local clone: `~/projects/iac`). Start at its `CLAUDE.md`
 
 ## Agent skills
 
